@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d1c">
+  <meta name="description" content="Sua biblioteca pessoal de jogos.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <title>Nova Play — Biblioteca</title>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Nova Play início"><span class="brand-mark">N</span><span>NOVA<span class="brand-light">PLAY</span></span></a>
+    <div class="top-actions"><span class="status-dot"></span><span class="status-label">SUA CENTRAL DE JOGOS</span><button id="installBtn" class="ghost hidden">Instalar</button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">BIBLIOTECA PESSOAL</p>
+        <h1>Seu próximo<br><span>universo começa aqui.</span></h1>
+        <p class="sub">Seus jogos, seus favoritos e sua coleção — em um só lugar.</p>
+        <button class="primary" id="addHero">＋ Adicionar jogo</button>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb"></div><div class="ring ring-one"></div><div class="ring ring-two"></div>
+        <div class="hero-chip">NP<span> / 01</span></div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div><p class="eyebrow">SUA COLEÇÃO</p><h2>Jogos</h2></div>
+      <div class="tools"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Buscar jogo..." aria-label="Buscar jogo"></label>
+      <select id="filter" aria-label="Filtrar jogos"><option value="all">Todos</option><option value="favorite">Favoritos</option><option value="homebrew">Homebrew</option><option value="owned">Meus jogos</option></select></div>
+    </section>
+
+    <section id="games" class="game-grid" aria-live="polite"></section>
+    <section id="empty" class="empty">
+      <div class="empty-icon">＋</div><h3>Sua biblioteca está pronta.</h3>
+      <p>Adicione um jogo próprio ou homebrew para começar a montar sua coleção.</p>
+      <button class="secondary" id="addEmpty">Adicionar primeiro jogo</button>
+    </section>
+    <p class="local-note">Seus dados ficam salvos neste navegador e neste dispositivo. Para sincronizar iPhone e notebook, será necessário adicionar uma opção de conta ou armazenamento em nuvem.</p>
+  </main>
+
+  <dialog id="gameDialog">
+    <form id="gameForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">NOVA ENTRADA</p><h2>Adicionar jogo</h2></div><button type="button" class="close" id="closeDialog" aria-label="Fechar">×</button></div>
+      <label>Nome do jogo<input id="gameName" required maxlength="60" placeholder="Ex.: Meu jogo homebrew"></label>
+      <label>Imagem de capa (URL opcional)<input id="gameImage" type="url" placeholder="https://..."></label>
+      <label>Link para abrir (opcional)<input id="gameUrl" type="url" placeholder="https://..."></label>
+      <label>Tipo<select id="gameType"><option value="owned">Meu jogo</option><option value="homebrew">Homebrew</option></select></label>
+      <p class="form-hint">Use links de jogos seus ou distribuídos legalmente. Esta primeira versão abre jogos compatíveis com navegador ou páginas de projeto.</p>
+      <button class="primary full" type="submit">Salvar na biblioteca</button>
+    </form>
+  </dialog>
+  <footer><span>NOVA PLAY</span><span>FEITO PARA SUA COLEÇÃO</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
